@@ -1,13 +1,135 @@
-*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f4f7f2;color:#1f2d1f}
-nav{background:#2e6b34;color:#fff;padding:12px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-nav a{color:#fff;text-decoration:none}nav a:hover{text-decoration:underline}nav span{margin-left:auto}
-main{max-width:900px;margin:24px auto;padding:0 16px}
-form.box,table{background:#fff;border:1px solid #d5ddd0;border-radius:6px}
-form.box{padding:20px;max-width:420px}
-label{display:block;margin:10px 0 4px;font-weight:600}
-input,select{width:100%;padding:8px;border:1px solid #b9c4b3;border-radius:4px}
-button,.btn{display:inline-block;background:#2e6b34;color:#fff;border:0;padding:8px 14px;border-radius:4px;cursor:pointer;text-decoration:none;font-size:14px;margin-top:12px}
-button:hover,.btn:hover{background:#245528}.danger{background:#b3261e}.danger:hover{background:#8f1e18}
-table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #e4eae0;text-align:left;vertical-align:middle}
-th{background:#e8f0e4}td form{display:inline}td input{width:80px}td button{margin-top:0}
-.msg{padding:10px;border-radius:4px;margin-bottom:14px}.ok{background:#dff3df}.err{background:#fbe0de}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f7f2;
+    color: #1f2d1f;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 24px;
+    background: #2e6b34;
+    color: #fff;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+nav span {
+    margin-left: auto;
+}
+
+main {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+form.box,
+table {
+    background: #fff;
+    border: 1px solid #d5ddd0;
+    border-radius: 6px;
+}
+
+form.box {
+    max-width: 420px;
+    padding: 20px;
+}
+
+label {
+    display: block;
+    margin: 10px 0 4px;
+    font-weight: 600;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #b9c4b3;
+    border-radius: 4px;
+}
+
+button,
+.btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 4px;
+    background: #2e6b34;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+button:hover,
+.btn:hover {
+    background: #245528;
+}
+
+.danger {
+    background: #b3261e;
+}
+
+.danger:hover {
+    background: #8f1e18;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px;
+    border-bottom: 1px solid #e4eae0;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: #e8f0e4;
+}
+
+td form {
+    display: inline;
+}
+
+td input {
+    width: 80px;
+}
+
+td button {
+    margin-top: 0;
+}
+
+.msg {
+    margin-bottom: 14px;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.ok {
+    background: #dff3df;
+}
+
+.err {
+    background: #fbe0de;
+}

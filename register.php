@@ -1,23 +1,45 @@
-<?php require 'inc.php';
-$msg = '';
+<?php
+
+require 'inc.php';
+
+$message = '';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  $name = trim($_POST['name']); $email = trim($_POST['email']); $role = $_POST['role'];
-  if ($name === '' || $email === '' || strlen($_POST['password']) < 6 || !in_array($role, ['farmer','buyer'])) {
-    $msg = '<div class="msg err">Fill in all fields. Password needs at least 6 characters.</div>';
-  } else {
-    $st = $db->prepare('SELECT id FROM users WHERE email=?'); $st->bind_param('s', $email); $st->execute();
-    if ($st->get_result()->num_rows) { $msg = '<div class="msg err">Email is already registered.</div>'; }
-    else {
-      $hash = password_hash($_POST['password'], PASSWORD_DEFAULT);
-      $wallet = $role === 'buyer' ? 10000 : 0; // starting test balance for buyers
-      $st = $db->prepare('INSERT INTO users(name,email,password,role,wallet) VALUES(?,?,?,?,?)');
-      $st->bind_param('ssssd', $name, $email, $hash, $role, $wallet); $st->execute();
-      header('Location: login.php?registered=1'); exit;
+    $name = trim($_POST['name']);
+    $email = trim($_POST['email']);
+    $password = $_POST['password'];
+    $role = $_POST['role'];
+
+    $validRole = in_array($role, ['farmer', 'buyer'], true);
+
+    if ($name === '' || $email === '' || strlen($password) < 6 || !$validRole) {
+        $message = '<div class="msg err">Fill in all fields. Password needs at least 6 characters.</div>';
+    } else {
+        $statement = $db->prepare('SELECT id FROM users WHERE email = ?');
+        $statement->bind_param('s', $email);
+        $statement->execute();
+
+        if ($statement->get_result()->num_rows > 0) {
+            $message = '<div class="msg err">Email is already registered.</div>';
+        } else {
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            $wallet = $role === 'buyer' ? 10000 : 0;
+
+            $statement = $db->prepare(
+                'INSERT INTO users (name, email, password, role, wallet) VALUES (?, ?, ?, ?, ?)'
+            );
+            $statement->bind_param('ssssd', $name, $email, $hash, $role, $wallet);
+            $statement->execute();
+
+            header('Location: login.php?registered=1');
+            exit;
+        }
     }
-  }
 }
-head('Register'); ?>
-<h2>Create an account</h2><?= $msg ?>
+
+head('Register');
+?>
+<h2>Create an account</h2><?= $message ?>
 <form class="box" method="post">
   <label>Full name</label><input name="name" required>
   <label>Email</label><input type="email" name="email" required>
